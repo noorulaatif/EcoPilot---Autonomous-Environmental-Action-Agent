@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "name": "EcoPilot Local Eco Knowledge Base",
+  "description": "Long-term local knowledge base used by the get_eco_tip() tool and shown as long-term memory in the UI.",
+  "updated": "2026-12-21",
+  "tips": [
+    {
+      "id": "water-01",
+      "category": "water",
+      "title": "Turn off the tap while brushing",
+      "tip": "Close the tap while you brush your teeth and reopen it only to rinse.",
+      "impact": "Saves up to 6 litres of water per minute — about 24 litres a day for a family of four.",
+      "emoji": "🪥"
+    },
+    {
+      "id": "water-02",
+      "category": "water",
+      "title": "Shower in 5 minutes",
+      "tip": "Set a 5-minute timer for your shower and switch to a low-flow shower head.",
+      "impact": "A low-flow head can cut shower water use by 40% — roughly 40 litres per shower.",
+      "emoji": "🚿"
+    },
+    {
+      "id": "water-03",
+      "category": "water",
+      "title": "Reuse rice and vegetable rinse water",
+      "tip": "Collect the water used to rinse rice, dal or vegetables and use it to water home plants.",
+      "impact": "Reuses 3–5 litres of water every day and gives plants a gentle nutrient boost.",
+      "emoji": "🌱"
+    },
+    {
+      "id": "water-04",
+      "category": "water",
+      "title": "Fix that dripping tap today",
+      "tip": "A single dripping tap can waste more than 15 litres a day — replace the washer or call a plumber.",
+      "impact": "Stops 5,000+ litres of clean water from going down the drain each year.",
+      "emoji": "🔧"
+    },
+    {
+      "id": "water-05",
+      "category": "water",
+      "title": "Run full washing-machine loads",
+      "tip": "Wash clothes only with a full drum and choose a cold or eco cycle.",
+      "impact": "Saves up to 50 litres per wash and cuts water-heating energy too.",
+      "emoji": "🧺"
+    },
+    {
+      "id": "water-06",
+      "category": "water",
+      "title": "Water plants at dawn or dusk",
+      "tip": "Water your garden early in the morning or after sunset, and add mulch around the roots.",
+      "impact": "Cuts evaporation loss by up to 30% and keeps soil moist for longer.",
+      "emoji": "🌅"
+    },
+    {
+      "id": "water-07",
+      "category": "water",
+      "title": "Bucket-wash your vehicle",
+      "tip": "Use two buckets instead of a running hose when washing your bike or car.",
+      "impact": "Saves around 150 litres per wash compared with a hose.",
+      "emoji": "🪣"
+    },
+    {
+      "id": "water-08",
+      "category": "water",
+      "title": "Install a toilet flush dam",
+      "tip": "Place a sealed 1-litre bottle filled with water in the cistern of a single-flush toilet.",
+      "impact": "Saves about 1 litre on every flush — up to 5 litres a day per person.",
+      "emoji": "🚽"
+    },
+    {
+      "id": "air-01",
+      "category": "air",
+      "title": "Use public transport or carpool on hazy days",
+      "tip": "Swap one solo car trip for a bus ride, carpool or cycle on days when AQI is elevated.",
+      "impact": "Avoids about 0.4 kg of PM2.5-forming exhaust per 10 km not driven alone.",
+      "emoji": "🚌"
+    },
+    {
+      "id": "air-02",
+      "category": "air",
+      "title": "Keep indoor air clean without chemicals",
+      "tip": "Ventilate when outdoor AQI is good, and use a damp cloth for dusting instead of aerosol sprays.",
+      "impact": "Reduces indoor PM2.5 and avoids volatile organic compounds from air fresheners.",
+      "emoji": "🌬️"
+    },
+    {
+      "id": "air-03",
+      "category": "air",
+      "title": "Grow a small air-purifying plant",
+      "tip": "Keep a snake plant, peace lily or tulsi near your window or work desk.",
+      "impact": "Supports indoor humidity and absorbs some common indoor pollutants.",
+      "emoji": "🪴"
+    },
+    {
+      "id": "air-04",
+      "category": "air",
+      "title": "Avoid burning trash and leaves",
+      "tip": "Compost dry leaves and kitchen waste instead of burning them in your yard.",
+      "impact": "Prevents fine particulate matter and carbon monoxide right where you breathe.",
+      "emoji": "🍂"
+    },
+    {
+      "id": "air-05",
+      "category": "air",
+      "title": "Skip idling at signals",
+      "tip": "Switch off your two-wheeler or car engine when waiting for more than 30 seconds.",
+      "impact": "Cuts 10–15 minutes of needless exhaust emissions every day.",
+      "emoji": "🛑"
+    },
+    {
+      "id": "energy-01",
+      "category": "energy",
+      "title": "Switch off at the socket",
+      "tip": "Turn off chargers, set-top boxes and monitors at the plug when not in use.",
+      "impact": "Eliminates standby 'vampire' power — up to 5–10% of a home's electricity bill.",
+      "emoji": "🔌"
+    },
+    {
+      "id": "energy-02",
+      "category": "energy",
+      "title": "Set AC to 26°C",
+      "tip": "Set your air conditioner to 26°C with a fan instead of 18–20°C.",
+      "impact": "Each degree raised saves roughly 6% of AC electricity use.",
+      "emoji": "❄️"
+    },
+    {
+      "id": "energy-03",
+      "category": "energy",
+      "title": "Switch to LED bulbs",
+      "tip": "Replace old bulbs and tube lights with 7–9W LED bulbs.",
+      "impact": "LEDs use up to 85% less electricity and last 10x longer.",
+      "emoji": "💡"
+    },
+    {
+      "id": "energy-04",
+      "category": "energy",
+      "title": "Dry clothes in sunlight",
+      "tip": "Air-dry laundry on a line or drying stand instead of using a dryer.",
+      "impact": "Saves 2–3 kWh of electricity and 1.5 kg of CO₂ per load.",
+      "emoji": "☀️"
+    },
+    {
+      "id": "energy-05",
+      "category": "energy",
+      "title": "Service your ceiling fan and AC filter",
+      "tip": "Dust the fan blades and rinse the AC filter monthly during summer.",
+      "impact": "Improves cooling efficiency and lowers power use by up to 10%.",
+      "emoji": "🌀"
+    },
+    {
+      "id": "waste-01",
+      "category": "waste",
+      "title": "Start a kitchen compost pot",
+      "tip": "Collect vegetable peels, tea leaves and fruit scraps in a lidded pot with dry leaves.",
+      "impact": "Diverts about 0.5 kg of wet waste from landfill every day.",
+      "emoji": "🥬"
+    },
+    {
+      "id": "waste-02",
+      "category": "waste",
+      "title": "Carry a cloth bag and steel bottle",
+      "tip": "Keep a folded cloth bag and steel water bottle in your backpack or scooter.",
+      "impact": "Avoids hundreds of single-use plastic bags and bottles per person every year.",
+      "emoji": "🎒"
+    },
+    {
+      "id": "waste-03",
+      "category": "waste",
+      "title": "Segregate waste at the source",
+      "tip": "Keep two bins — green for wet kitchen waste, blue for dry paper, plastic and glass.",
+      "impact": "Makes recycling far more effective and keeps recyclables out of dumps.",
+      "emoji": "♻️"
+    },
+    {
+      "id": "waste-04",
+      "category": "waste",
+      "title": "Print on both sides",
+      "tip": "Set double-sided printing as default and reuse one-side printed sheets for notes.",
+      "impact": "Cuts paper use by 50% — roughly 4 kg of paper per office worker each year.",
+      "emoji": "📄"
+    },
+    {
+      "id": "waste-05",
+      "category": "waste",
+      "title": "Repair before you replace",
+      "tip": "Fix a loose button, torn bag or wobbly chair before buying a new one.",
+      "impact": "Extends product life and saves the water and carbon embedded in new goods.",
+      "emoji": "🪡"
+    },
+    {
+      "id": "transport-01",
+      "category": "transport",
+      "title": "Walk or cycle short trips",
+      "tip": "For trips under 2 km, walk or cycle instead of taking a vehicle.",
+      "impact": "Saves about 0.3 kg of CO₂ and gives you a healthy 20-minute activity.",
+      "emoji": "🚲"
+    },
+    {
+      "id": "transport-02",
+      "category": "transport",
+      "title": "Share a ride to work or college",
+      "tip": "Find one colleague or classmate nearby and carpool two days a week.",
+      "impact": "Halves the emissions of those trips and saves fuel money.",
+      "emoji": "🚗"
+    },
+    {
+      "id": "transport-03",
+      "category": "transport",
+      "title": "Check tyre pressure monthly",
+      "tip": "Keep your vehicle's tyres inflated to the recommended pressure.",
+      "impact": "Improves fuel efficiency by up to 3–4% and extends tyre life.",
+      "emoji": "🛞"
+    },
+    {
+      "id": "food-01",
+      "category": "food",
+      "title": "Plan meals to cut food waste",
+      "tip": "Cook only what you will eat and store leftovers in reusable boxes.",
+      "impact": "Households waste about 10% of the food they buy — planning saves money and methane.",
+      "emoji": "🍲"
+    },
+    {
+      "id": "food-02",
+      "category": "food",
+      "title": "Add one plant-based meal a day",
+      "tip": "Try a dal, vegetable or millet-based lunch once a day.",
+      "impact": "A plant-forward meal typically uses far less water and land than meat.",
+      "emoji": "🥗"
+    },
+    {
+      "id": "food-03",
+      "category": "food",
+      "title": "Buy local and seasonal produce",
+      "tip": "Choose fruits and vegetables that are in season and grown close to your city.",
+      "impact": "Cuts cold-storage and transport emissions and supports local farmers.",
+      "emoji": "🧺"
+    }
+  ]
+}
