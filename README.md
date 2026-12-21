@@ -4,6 +4,10 @@
 
 EcoPilot is a complete, deployable full-stack AI **agent** (not a chatbot) built with **Next.js 14 (App Router)**, **Tailwind CSS**, **Shadcn-style UI primitives**, **Zustand**, and **NVIDIA NIM** (OpenAI-compatible API). It runs on **NVIDIA only** for LLM inference, uses free keyless **Open-Meteo** APIs for live weather and air quality, and keeps the NVIDIA key strictly server-side.
 
+**🔗 Live demo (Vercel):** [ecopilot-nu.vercel.app](https://ecopilot-nu.vercel.app) · **Source:** [github.com/noorulaatif/EcoPilot---Autonomous-Environmental-Action-Agent](https://github.com/noorulaatif/EcoPilot---Autonomous-Environmental-Action-Agent)
+
+> ℹ️ The deployed app is connected to this GitHub repo's `main` branch — every push triggers a new production deployment automatically.
+
 ```
 User: "Tenkasi la inniki veliya pogalama? Enakku asthma iruku"
 EcoPilot: Understands → Decides → calls get_live_weather() + get_air_quality()
