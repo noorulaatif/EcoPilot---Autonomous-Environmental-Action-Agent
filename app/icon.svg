@@ -1,17 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
       <stop stop-color="#34d399"/>
       <stop offset="0.55" stop-color="#10b981"/>
       <stop offset="1" stop-color="#0d9488"/>
     </linearGradient>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20 14) rotate(48) scale(46)">
+      <stop stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#a7f3d0" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#a7f3d0" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="leaf" x1="20" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ecfdf5"/>
-      <stop offset="1" stop-color="#a7f3d0"/>
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d1fae5"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="3" y1="3" x2="61" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a7f3d0" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#34d399" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0.45"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#04100b"/>
-  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="17" fill="#030d09"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#bg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#aura)"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="14.5" stroke="url(#edge)" stroke-width="1"/>
   <path d="M46.5 15.5c-13.6.4-22.8 6.8-24.4 17.6-.7 4.6.5 8.4 2.6 11.2 2.8-5.6 6.7-10.1 11.9-13.6-4 3.9-7.1 8.3-9.2 13.6 4.4 1.9 10 1.1 14.6-2.4 6.1-4.6 7.4-13.2 4.5-26.4Z" fill="url(#leaf)"/>
   <path d="M22.5 48.5c2.6-6.4 5.9-11.3 10.3-15.4" stroke="#065f46" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="49" cy="14" r="3" fill="#bef264" stroke="#030d09" stroke-width="1.6"/>
 </svg>

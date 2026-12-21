@@ -4,27 +4,27 @@
 
 @layer base {
   :root {
-    /* EcoPilot – dark green + emerald premium theme */
-    --background: 162 47% 4%;
-    --foreground: 150 25% 94%;
-    --card: 161 38% 6%;
-    --card-foreground: 150 25% 94%;
-    --popover: 161 40% 6%;
-    --popover-foreground: 150 25% 94%;
+    /* EcoPilot — Aurora Glass: luxury eco-tech observatory (dark forest + emerald) */
+    --background: 164 52% 3%;
+    --foreground: 150 30% 95%;
+    --card: 162 40% 5.5%;
+    --card-foreground: 150 30% 95%;
+    --popover: 162 42% 6%;
+    --popover-foreground: 150 30% 95%;
     --primary: 156 72% 47%;
-    --primary-foreground: 162 60% 6%;
-    --secondary: 160 28% 11%;
-    --secondary-foreground: 150 20% 92%;
-    --muted: 160 24% 10%;
-    --muted-foreground: 155 14% 62%;
+    --primary-foreground: 164 64% 6%;
+    --secondary: 161 28% 11%;
+    --secondary-foreground: 150 22% 93%;
+    --muted: 161 24% 10%;
+    --muted-foreground: 155 15% 63%;
     --accent: 158 64% 52%;
-    --accent-foreground: 162 60% 6%;
+    --accent-foreground: 164 64% 6%;
     --destructive: 0 72% 56%;
     --destructive-foreground: 0 0% 100%;
     --border: 158 30% 16%;
     --input: 158 28% 14%;
     --ring: 156 72% 47%;
-    --radius: 0.9rem;
+    --radius: 1rem;
   }
 
   * {
@@ -34,17 +34,23 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
     text-rendering: optimizeLegibility;
+    background-color: #030d09;
   }
 
   ::selection {
-    background: rgba(16, 185, 129, 0.32);
+    background: rgba(52, 211, 153, 0.3);
     color: #ecfdf5;
+  }
+
+  :focus-visible {
+    outline-color: rgba(52, 211, 153, 0.65);
   }
 
   /* Slim emerald scrollbars */
@@ -75,22 +81,89 @@
 }
 
 @layer components {
+  /* ── Glass panel ─────────────────────────────────────────────────────────
+     Layered translucent surface with a hairline top highlight and deep shadow. */
   .panel {
-    @apply relative rounded-2xl border border-emerald-950/80 bg-card/80 shadow-card backdrop-blur-xl;
+    @apply relative rounded-[26px] border border-white/[0.07] shadow-card;
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgba(52, 211, 153, 0.075) 0%, transparent 55%),
+      linear-gradient(180deg, rgba(13, 37, 28, 0.84) 0%, rgba(5, 19, 14, 0.93) 100%);
+  }
+
+  .panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.75rem;
+    right: 1.75rem;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(167, 243, 208, 0.42) 30%,
+      rgba(255, 255, 255, 0.22) 50%,
+      rgba(94, 234, 212, 0.32) 70%,
+      transparent 100%
+    );
+    z-index: 1;
   }
 
   .panel-header {
-    @apply flex items-center justify-between gap-2 border-b border-white/[0.05] px-4 py-3 sm:px-5;
+    @apply relative flex items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3.5 sm:px-5;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, transparent 100%);
   }
 
+  /* ── Inner tile ─────────────────────────────────────────────────────────── */
+  .tile {
+    @apply relative rounded-2xl border border-white/[0.06] bg-white/[0.025] shadow-tile;
+  }
+
+  /* ── Typographic accents ────────────────────────────────────────────────── */
   .eyebrow {
-    @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300/70;
+    @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-300/70;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-muted-foreground;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-emerald-50/80;
   }
 
+  /* ── Icon orb ───────────────────────────────────────────────────────────── */
+  .orb {
+    @apply relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-white/[0.09] text-emerald-200;
+    background:
+      radial-gradient(120% 120% at 25% 15%, rgba(110, 231, 183, 0.28) 0%, transparent 55%),
+      linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, rgba(6, 28, 20, 0.6) 100%);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      0 10px 24px -14px rgba(16, 185, 129, 0.65);
+  }
+
+  /* ── Primary sheen sweep on hover ───────────────────────────────────────── */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 32%,
+      rgba(255, 255, 255, 0.32) 50%,
+      transparent 68%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sheen:hover::after {
+    transform: translateX(130%);
+  }
+
+  /* ── Scrollbars ─────────────────────────────────────────────────────────── */
   .scroll-thin {
     scrollbar-width: thin;
     scrollbar-color: rgba(52, 211, 153, 0.22) transparent;
@@ -110,33 +183,97 @@
 
 @layer utilities {
   .text-gradient-emerald {
-    background: linear-gradient(120deg, #d1fae5 0%, #34d399 45%, #10b981 100%);
+    background: linear-gradient(112deg, #ecfdf5 0%, #6ee7b7 36%, #34d399 66%, #2dd4bf 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
+  .text-gradient-teal {
+    background: linear-gradient(125deg, #f0fdfa 0%, #99f6e4 42%, #2dd4bf 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-amber {
+    background: linear-gradient(125deg, #fffbeb 0%, #fde68a 40%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-rose {
+    background: linear-gradient(125deg, #fff1f2 0%, #fecdd3 38%, #fb7185 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Fine architectural grid, faded with a radial mask */
   .bg-grid-emerald {
-    background-image: linear-gradient(rgba(52, 211, 153, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(52, 211, 153, 0.055) 1px, transparent 1px);
-    background-size: 46px 46px;
+    background-image: linear-gradient(rgba(52, 211, 153, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(52, 211, 153, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 
   .bg-dots-emerald {
-    background-image: radial-gradient(rgba(52, 211, 153, 0.14) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(52, 211, 153, 0.16) 1px, transparent 1px);
     background-size: 16px 16px;
   }
 
+  /* Film grain overlay (inline SVG turbulence) */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
   .mask-fade-b {
-    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+  }
+
+  .mask-radial-fade {
+    -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, black 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, black 30%, transparent 100%);
   }
 
   .step-active-glow {
-    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.28), 0 10px 34px -14px rgba(16, 185, 129, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(52, 211, 153, 0.32),
+      0 10px 34px -12px rgba(16, 185, 129, 0.65);
   }
 
   .balance {
     text-wrap: balance;
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 28px rgba(52, 211, 153, 0.35);
+  }
+
+  /* Custom thin range-like divider */
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  }
+}
+
+/* Pause ambient background motion while a modal locks the page — keeps
+   dialog open/close animations smooth and saves compositing work. */
+body[data-scroll-locked] .animate-aurora,
+body[data-scroll-locked] .animate-aurora-slow,
+body[data-scroll-locked] .animate-float-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

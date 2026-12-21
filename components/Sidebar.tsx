@@ -15,7 +15,6 @@ import {
   ListChecks,
   Phone,
   RefreshCw,
-  Satellite,
   Trash2,
   UserRound,
   X,
@@ -69,14 +68,16 @@ function SidebarSection({
   return (
     <section
       className={cn(
-        "min-w-0 rounded-2xl border border-white/[0.06] bg-white/[0.018] p-3.5 transition-colors hover:border-emerald-900/50",
+        "relative min-w-0 overflow-hidden rounded-[22px] border border-white/[0.065] bg-white/[0.022] p-3.5 shadow-tile transition-colors hover:border-emerald-400/20",
         className
       )}
     >
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Icon className="h-3.5 w-3.5 text-emerald-300/80" />
-          <h3 className="eyebrow text-emerald-200/80">{title}</h3>
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-emerald-400/20 bg-emerald-400/[0.09] text-emerald-300">
+            <Icon className="h-3.5 w-3.5" />
+          </span>
+          <h3 className="text-[11px] font-semibold tracking-[0.14em] text-emerald-100/85">{title}</h3>
         </div>
         {action}
       </div>
@@ -97,8 +98,8 @@ function JsonToken({
     string: "text-amber-200/90",
     number: "text-sky-300",
     null: "text-slate-400/80",
-    punct: "text-muted-foreground/60",
-    comment: "italic text-muted-foreground/45",
+    punct: "text-muted-foreground/55",
+    comment: "italic text-muted-foreground/40",
   };
   return <span className={cls[kind]}>{children}</span>;
 }
@@ -158,7 +159,7 @@ function ApiRow({
   title?: string;
 }) {
   return (
-    <li className="flex items-start justify-between gap-2 py-1.5" title={title}>
+    <li className="flex items-start justify-between gap-2 py-2" title={title}>
       <div className="min-w-0">
         <div className="text-xs font-medium text-emerald-50/90">{label}</div>
         {detail && <div className="mt-0.5 text-[10px] leading-snug text-muted-foreground">{detail}</div>}
@@ -186,15 +187,15 @@ function BrandHeader({ onClose }: { onClose?: () => void }) {
   return (
     <header className="flex items-start justify-between gap-3 px-1 pt-1">
       <div className="flex items-center gap-3">
-        <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 via-emerald-400 to-teal-500 text-emerald-950 shadow-[0_12px_30px_-10px_rgba(16,185,129,0.95)]">
+        <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-200 via-emerald-400 to-teal-500 text-emerald-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_14px_32px_-10px_rgba(16,185,129,0.95)]">
           <Leaf className="h-5 w-5" strokeWidth={2.4} />
-          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#04100b] bg-lime-300" />
+          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#04100b] bg-lime-300 shadow-[0_0_8px_1px_rgba(163,230,53,0.8)]" />
         </div>
         <div className="min-w-0">
-          <div className="font-display text-xl font-semibold leading-none tracking-tight text-emerald-50">
+          <div className="font-display text-[22px] font-semibold leading-none tracking-tight text-emerald-50">
             Eco<span className="text-gradient-emerald">Pilot</span>
           </div>
-          <p className="mt-1.5 text-[11px] leading-tight text-muted-foreground">
+          <p className="mt-1.5 text-[10.5px] leading-tight text-muted-foreground">
             Autonomous Environmental Action Agent
           </p>
         </div>
@@ -204,7 +205,7 @@ function BrandHeader({ onClose }: { onClose?: () => void }) {
           type="button"
           onClick={onClose}
           aria-label="Close sidebar"
-          className="rounded-lg border border-white/10 bg-white/[0.03] p-1.5 text-muted-foreground transition-colors hover:bg-white/[0.07] hover:text-foreground"
+          className="rounded-xl border border-white/10 bg-white/[0.03] p-1.5 text-muted-foreground transition-colors hover:bg-white/[0.07] hover:text-foreground"
         >
           <X className="h-4 w-4" />
         </button>
@@ -290,7 +291,7 @@ function ProfileSection() {
           </p>
         </div>
 
-        <p className="rounded-lg border border-emerald-900/40 bg-emerald-950/30 px-2.5 py-1.5 text-[10px] leading-relaxed text-emerald-200/65">
+        <p className="rounded-xl border border-emerald-400/15 bg-gradient-to-br from-emerald-500/[0.09] to-teal-500/[0.03] px-2.5 py-2 text-[10px] leading-relaxed text-emerald-100/70">
           Saved automatically in this browser. Your health issue is kept in long-term memory and applied to every answer.
         </p>
       </div>
@@ -311,75 +312,87 @@ function StateViewerSection() {
       icon={Braces}
       title="Live Agent State"
       action={
-        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-300">
+        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
           Live
         </span>
       }
     >
-      <div
-        className="scroll-thin min-w-0 max-w-full overflow-x-auto rounded-xl border border-emerald-950/80 bg-[#030c08] px-3 py-3 font-mono text-[10px] leading-[1.8] shadow-inner-top"
-        aria-label="Live agent state object"
-      >
-        <JsonToken kind="punct">{"{"}</JsonToken>
-        <StateLine
-          name="location"
-          value={
-            <JsonToken kind="string">{JSON.stringify(location || "Tenkasi")}</JsonToken>
-          }
-        />
-        <StateLine
-          name="health_issue"
-          value={<JsonToken kind="string">{JSON.stringify(healthIssue)}</JsonToken>}
-          comment="memory"
-        />
-        <StateLine
-          name="lastAQI"
-          value={
-            lastAQI === null ? (
-              <JsonToken kind="null">null</JsonToken>
-            ) : (
-              <JsonToken kind="number">{lastAQI}</JsonToken>
-            )
-          }
-        />
-        <StateLine
-          name="lastWeather"
-          value={
-            lastWeather ? (
-              <JsonToken kind="string">{JSON.stringify(lastWeather)}</JsonToken>
-            ) : (
-              <JsonToken kind="null">null</JsonToken>
-            )
-          }
-        />
-        <StateLine
-          name="history"
-          value={
-            <span>
-              <JsonToken kind="punct">[ </JsonToken>
-              <JsonToken kind="number">{historyCount}</JsonToken>{" "}
-              <JsonToken kind="punct">{historyCount === 1 ? "message" : "messages"}</JsonToken>
-              <JsonToken kind="punct"> ]</JsonToken>
-            </span>
-          }
-          comment="chat"
-        />
-        <StateLine
-          name="userActions"
-          value={
-            <span>
-              <JsonToken kind="punct">[ </JsonToken>
-              <JsonToken kind="number">{userActions.length}</JsonToken>{" "}
-              <JsonToken kind="punct">
-                {userActions.length === 1 ? "action" : "actions"}
-              </JsonToken>
-              <JsonToken kind="punct"> ]</JsonToken>
-            </span>
-          }
-          comma={false}
-        />
-        <JsonToken kind="punct">{"}"}</JsonToken>
+      {/* Code-editor style window */}
+      <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-emerald-400/[0.12] bg-[#020a07] shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_16px_36px_-24px_rgba(0,0,0,0.95)]">
+        <div className="flex items-center justify-between gap-2 border-b border-white/[0.055] bg-white/[0.022] px-3 py-2">
+          <div className="flex items-center gap-1.5" aria-hidden>
+            <span className="h-2 w-2 rounded-full bg-rose-400/70" />
+            <span className="h-2 w-2 rounded-full bg-amber-300/70" />
+            <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
+          </div>
+          <span className="truncate font-mono text-[9.5px] text-emerald-100/45">agent-state.json</span>
+          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-emerald-300/45">memory</span>
+        </div>
+        <div
+          className="scroll-thin min-w-0 max-w-full overflow-x-auto px-3 py-3 font-mono text-[10px] leading-[1.85]"
+          aria-label="Live agent state object"
+        >
+          <JsonToken kind="punct">{"{"}</JsonToken>
+          <StateLine
+            name="location"
+            value={
+              <JsonToken kind="string">{JSON.stringify(location || "Tenkasi")}</JsonToken>
+            }
+          />
+          <StateLine
+            name="health_issue"
+            value={<JsonToken kind="string">{JSON.stringify(healthIssue)}</JsonToken>}
+            comment="memory"
+          />
+          <StateLine
+            name="lastAQI"
+            value={
+              lastAQI === null ? (
+                <JsonToken kind="null">null</JsonToken>
+              ) : (
+                <JsonToken kind="number">{lastAQI}</JsonToken>
+              )
+            }
+          />
+          <StateLine
+            name="lastWeather"
+            value={
+              lastWeather ? (
+                <JsonToken kind="string">{JSON.stringify(lastWeather)}</JsonToken>
+              ) : (
+                <JsonToken kind="null">null</JsonToken>
+              )
+            }
+          />
+          <StateLine
+            name="history"
+            value={
+              <span>
+                <JsonToken kind="punct">[ </JsonToken>
+                <JsonToken kind="number">{historyCount}</JsonToken>{" "}
+                <JsonToken kind="punct">{historyCount === 1 ? "message" : "messages"}</JsonToken>
+                <JsonToken kind="punct"> ]</JsonToken>
+              </span>
+            }
+            comment="chat"
+          />
+          <StateLine
+            name="userActions"
+            value={
+              <span>
+                <JsonToken kind="punct">[ </JsonToken>
+                <JsonToken kind="number">{userActions.length}</JsonToken>{" "}
+                <JsonToken kind="punct">
+                  {userActions.length === 1 ? "action" : "actions"}
+                </JsonToken>
+                <JsonToken kind="punct"> ]</JsonToken>
+              </span>
+            }
+            comma={false}
+          />
+          <JsonToken kind="punct">{"}"}</JsonToken>
+        </div>
       </div>
       <p className="mt-2 px-0.5 text-[10px] leading-relaxed text-muted-foreground/70">
         <span className="text-amber-200/70">health_issue</span> is long-term memory — applied to
@@ -409,14 +422,14 @@ function ApiStatusSection() {
           disabled={loading}
           aria-label="Refresh API status"
           title="Re-check API connectivity"
-          className="inline-flex items-center gap-1 rounded-lg border border-white/[0.07] bg-white/[0.03] px-2 py-1 text-[10px] font-medium text-emerald-100/80 transition-colors hover:border-emerald-700/60 hover:bg-emerald-900/30 hover:text-emerald-100 disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-1 text-[10px] font-medium text-emerald-100/80 transition-colors hover:border-emerald-400/35 hover:bg-emerald-900/30 hover:text-emerald-100 disabled:opacity-50"
         >
           <RefreshCw className={cn("h-3 w-3", loading && "animate-spin")} />
           {loading ? "Checking" : "Refresh"}
         </button>
       }
     >
-      <ul className="divide-y divide-white/[0.04]">
+      <ul className="divide-y divide-white/[0.05]">
         <ApiRow
           label="NVIDIA NIM"
           state={nvState}
@@ -468,7 +481,7 @@ function ApiStatusSection() {
           detail={<span className="font-mono text-[10px]">get_air_quality()</span>}
         />
       </ul>
-      <div className="mt-2 flex items-center justify-between gap-2 border-t border-white/[0.04] pt-2 text-[10px] text-muted-foreground/60">
+      <div className="mt-1.5 flex items-center justify-between gap-2 border-t border-white/[0.05] pt-2.5 text-[10px] text-muted-foreground/60">
         <span className="inline-flex items-center gap-1.5">
           <CloudSun className="h-3 w-3" /> Key stays server-side
         </span>
@@ -490,21 +503,21 @@ function TokenUsageSection() {
       icon={Coins}
       title="Token Usage"
       action={
-        <span className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
           {usage.requests} {usage.requests === 1 ? "call" : "calls"}
         </span>
       }
     >
       <div className="flex items-end justify-between gap-2">
         <div>
-          <div className="font-display text-2xl font-semibold leading-none tracking-tight text-emerald-50">
+          <div className="font-display text-[26px] font-semibold leading-none tracking-tight text-emerald-50">
             {total.toLocaleString()}
           </div>
-          <div className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground/70">
+          <div className="mt-1.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground/65">
             total tokens
           </div>
         </div>
-        <div className="text-right text-[10px] leading-relaxed text-muted-foreground">
+        <div className="space-y-0.5 text-right text-[10px] leading-relaxed text-muted-foreground">
           <div>
             <span className="text-emerald-300">prompt</span> {prompt.toLocaleString()}
           </div>
@@ -527,7 +540,7 @@ function TokenUsageSection() {
       <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground/70">
         {usage.model ? (
           <>
-            Last model: <span className="font-mono text-emerald-200/80">{usage.model}</span>
+            Last model: <span className="break-all font-mono text-emerald-200/80">{usage.model}</span>
           </>
         ) : (
           "Live in-chat LLM calls only — dashboard sync uses no tokens."
@@ -549,7 +562,7 @@ function ActionTrackerSection() {
       icon={ListChecks}
       title="Action Tracker"
       action={
-        <span className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
           {done}/{userActions.length} done
         </span>
       }
@@ -570,8 +583,8 @@ function ActionTrackerSection() {
                 className={cn(
                   "group flex items-start gap-2 rounded-xl border px-2.5 py-2 transition-colors",
                   isDone
-                    ? "border-emerald-900/40 bg-emerald-950/20"
-                    : "border-white/[0.06] bg-white/[0.02] hover:border-emerald-800/50"
+                    ? "border-emerald-400/20 bg-emerald-500/[0.07]"
+                    : "border-white/[0.06] bg-white/[0.02] hover:border-emerald-400/25"
                 )}
               >
                 <button
@@ -600,7 +613,7 @@ function ActionTrackerSection() {
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">
                     <span
                       className={cn(
-                        "rounded-full border px-1.5 py-px text-[9px] font-semibold uppercase tracking-wider",
+                        "rounded-full border px-1.5 py-px text-[9px] font-semibold uppercase tracking-[0.12em]",
                         isDone
                           ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
                           : "border-amber-500/30 bg-amber-500/10 text-amber-200"
@@ -620,7 +633,7 @@ function ActionTrackerSection() {
                   onClick={() => removeUserAction(a.id)}
                   aria-label={`Remove "${a.action}"`}
                   title="Remove action"
-                  className="mt-0.5 shrink-0 rounded-md p-1 text-muted-foreground/40 opacity-70 transition-colors hover:bg-red-950/40 hover:text-red-300 group-hover:opacity-100"
+                  className="mt-0.5 shrink-0 rounded-lg p-1 text-muted-foreground/40 opacity-70 transition-colors hover:bg-red-950/40 hover:text-red-300 group-hover:opacity-100"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -665,7 +678,7 @@ function ClearMemoryControl() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <div className="mb-1 flex h-11 w-11 items-center justify-center rounded-2xl border border-red-500/30 bg-red-500/10 text-red-300">
+            <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl border border-red-500/30 bg-red-500/10 text-red-300 shadow-[0_12px_30px_-16px_rgba(239,68,68,0.8)]">
               <Trash2 className="h-5 w-5" />
             </div>
             <DialogTitle>Clear all EcoPilot memory?</DialogTitle>
@@ -700,7 +713,7 @@ function ClearMemoryControl() {
 /** Scrollable sidebar body — used by the desktop aside and the mobile drawer. */
 export function SidebarContent({ onClose }: { onClose?: () => void }) {
   return (
-    <div className="flex min-w-0 max-w-full flex-col gap-4">
+    <div className="flex min-w-0 max-w-full flex-col gap-3.5">
       <BrandHeader onClose={onClose} />
       <ProfileSection />
       <StateViewerSection />
@@ -719,7 +732,7 @@ export function SidebarContent({ onClose }: { onClose?: () => void }) {
 /** Desktop sidebar (lg and up): sticky, full viewport height, independently scrollable. */
 export function Sidebar() {
   return (
-    <aside className="scroll-thin sticky top-0 hidden h-screen w-[330px] shrink-0 overflow-y-auto border-r border-white/[0.05] bg-[#04100b]/70 px-3.5 py-5 backdrop-blur-xl lg:block xl:w-[344px]">
+    <aside className="scroll-thin sticky top-0 hidden h-screen w-[330px] shrink-0 overflow-y-auto border-r border-white/[0.06] bg-[#030f0a]/85 px-3.5 py-5 shadow-[inset_-1px_0_0_rgba(255,255,255,0.025)] lg:block xl:w-[348px]">
       <SidebarContent />
     </aside>
   );

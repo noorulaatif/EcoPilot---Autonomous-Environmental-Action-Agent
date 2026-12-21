@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
+import { Inter, Instrument_Serif, JetBrains_Mono, Sora } from "next/font/google";
 import { Toaster } from "sonner";
 
 import "./globals.css";
@@ -13,6 +13,14 @@ const inter = Inter({
 const sora = Sora({
   subsets: ["latin"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -57,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04100b",
+  themeColor: "#030d09",
   width: "device-width",
   initialScale: 1,
   colorScheme: "dark",
@@ -67,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${sora.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${inter.variable} ${sora.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
@@ -79,9 +87,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           closeButton
           toastOptions={{
             style: {
-              background: "#07130e",
-              border: "1px solid rgba(52, 211, 153, 0.22)",
+              background: "rgba(6, 22, 16, 0.92)",
+              border: "1px solid rgba(52, 211, 153, 0.24)",
               color: "#ecfdf5",
+              backdropFilter: "blur(18px)",
+              boxShadow: "0 24px 60px -24px rgba(0,0,0,0.9), inset 0 1px 0 0 rgba(255,255,255,0.06)",
             },
           }}
         />

@@ -10,22 +10,22 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-emerald-500 to-teal-500 font-semibold text-emerald-950 shadow-[0_10px_28px_-12px_rgba(16,185,129,0.9)] hover:from-emerald-400 hover:to-teal-400",
+          "sheen bg-gradient-to-b from-emerald-400 via-emerald-500 to-teal-500 font-semibold text-emerald-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_14px_32px_-14px_rgba(16,185,129,0.95)] hover:brightness-110 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_16px_38px_-12px_rgba(16,185,129,1)]",
         secondary:
-          "border border-emerald-800/60 bg-emerald-950/60 text-emerald-100 hover:border-emerald-700 hover:bg-emerald-900/60",
+          "border border-emerald-700/50 bg-emerald-950/60 text-emerald-100 shadow-tile hover:border-emerald-500/60 hover:bg-emerald-900/60",
         outline:
-          "border border-white/10 bg-white/[0.02] text-emerald-50 hover:border-emerald-700/70 hover:bg-emerald-900/30",
-        ghost: "text-muted-foreground hover:bg-white/[0.05] hover:text-foreground",
+          "border border-white/10 bg-white/[0.03] text-emerald-50 shadow-tile hover:border-emerald-500/40 hover:bg-emerald-900/30",
+        ghost: "text-muted-foreground hover:bg-white/[0.06] hover:text-foreground",
         destructive:
-          "bg-red-500/90 text-white shadow-[0_10px_28px_-14px_rgba(239,68,68,0.9)] hover:bg-red-500",
+          "sheen bg-gradient-to-b from-red-400 to-red-500 font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_12px_30px_-14px_rgba(239,68,68,0.9)] hover:brightness-110",
         "destructive-outline":
-          "border border-red-900/60 bg-red-950/30 text-red-300 hover:border-red-700/70 hover:bg-red-950/60",
+          "border border-red-900/60 bg-red-950/30 text-red-300 shadow-tile hover:border-red-600/60 hover:bg-red-950/60 hover:text-red-200",
         link: "text-emerald-300 underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",
-        sm: "h-8 rounded-lg px-3 text-xs",
-        lg: "h-11 rounded-xl px-6",
+        sm: "h-8 rounded-xl px-3 text-xs",
+        lg: "h-11 rounded-2xl px-6",
         icon: "h-9 w-9",
         "icon-sm": "h-7 w-7 rounded-lg [&_svg]:size-3.5",
       },
