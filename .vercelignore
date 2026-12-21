@@ -1,0 +1,8 @@
+# Keep local secrets, build artifacts and runtime data out of Vercel CLI uploads.
+# (Git-based deployments already ignore these through .gitignore.)
+.env
+.env.*
+!.env.example
+data/actions.json
+next-env.d.ts
+tsconfig.tsbuildinfo
